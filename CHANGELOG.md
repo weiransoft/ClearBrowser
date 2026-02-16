@@ -9,6 +9,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.0] - 2025-02-16
+
+### Fixed | 修复
+- **High-frequency div ad creation blocking** - Block rapid div element creation by ad scripts
+  - Added `document.createElement` interceptor for div/section/aside elements
+  - Added `appendChild` and `insertBefore` interceptors
+  - Added `innerHTML` and `insertAdjacentHTML` interceptors
+  - Rate limit: 50 divs per second triggers blocking
+- **Batch ad element detection** - Improved detection and removal of batch-created ad elements
+  - Lowered detection threshold from 20 to 10 elements
+  - More aggressive removal of suspicious elements
+  - Enhanced MutationObserver for immediate removal
+- **Random class name detection** - Improved detection of randomly generated class names
+  - Vowel ratio analysis (< 35% indicates random)
+  - Consonant cluster detection (4+ consecutive consonants)
+
+### Changed | 更改
+- **App name** - Changed from "清净浏览器" to "清爽浏览器"
+- **Risk data source initialization** - Improved initialization logic for better reliability
+
+### Technical Details | 技术细节
+- Added element creation rate limiting in JavaScript layer
+- Enhanced clickjacking detection with position-based filtering
+- Improved batch pattern scanning with semantic class name filtering
+
+---
+
 ## [1.0.0] - 2024-01-15
 
 ### Added | 新增
@@ -85,6 +112,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 | Version | Date | Description |
 |---------|------|-------------|
+| 1.1.0 | 2025-02-16 | High-frequency ad creation blocking |
 | 1.0.0 | 2024-01-15 | First stable release |
 | 0.9.0 | 2024-01-01 | Beta release |
 

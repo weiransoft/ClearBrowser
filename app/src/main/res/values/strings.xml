@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">清净浏览器</string>
+    <string name="app_name">清爽浏览器</string>
     <string name="app_name_en">ClearBrowser</string>
     <string name="settings">设置</string>
     <string name="user_rules">自定义规则</string>

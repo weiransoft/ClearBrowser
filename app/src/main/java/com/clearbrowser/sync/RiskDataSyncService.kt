@@ -75,27 +75,46 @@ class RiskDataSyncService(
         val existingIds = existingSources.map { it.sourceId }.toSet()
         DebugLog.d(LogTags.SYNC) { "Found ${existingSources.size} existing sources: $existingIds" }
         
-        val defaultSources = RiskDataApi.DEFAULT_SOURCES.filter { 
-            it.id !in existingIds 
-        }.map { config ->
-            DebugLog.d(LogTags.SYNC) { "Adding new source: ${config.id} (${config.name})" }
-            RiskDataSourceEntity(
-                sourceId = config.id,
-                name = config.name,
-                url = config.url,
-                type = config.type.ordinal,
-                isEnabled = true,
-                autoUpdate = true,
-                updateIntervalHours = config.updateIntervalHours
-            )
-        }
-        
-        if (defaultSources.isNotEmpty()) {
+        if (existingSources.isEmpty()) {
+            DebugLog.d(LogTags.SYNC) { "No existing sources, creating default sources..." }
+            
+            val defaultSources = RiskDataApi.DEFAULT_SOURCES.map { config ->
+                DebugLog.d(LogTags.SYNC) { "Creating source: ${config.id} (${config.name})" }
+                RiskDataSourceEntity(
+                    sourceId = config.id,
+                    name = config.name,
+                    url = config.url,
+                    type = config.type.ordinal,
+                    isEnabled = true,
+                    autoUpdate = true,
+                    updateIntervalHours = config.updateIntervalHours
+                )
+            }
+            
             riskDataSourceDao.insertAll(defaultSources)
             DebugLog.d(LogTags.SYNC) { "Initialized ${defaultSources.size} default data sources" }
         } else {
+            val missingSources = RiskDataApi.DEFAULT_SOURCES.filter { it.id !in existingIds }
+            if (missingSources.isNotEmpty()) {
+                DebugLog.d(LogTags.SYNC) { "Adding ${missingSources.size} missing sources..." }
+                val newSources = missingSources.map { config ->
+                    RiskDataSourceEntity(
+                        sourceId = config.id,
+                        name = config.name,
+                        url = config.url,
+                        type = config.type.ordinal,
+                        isEnabled = true,
+                        autoUpdate = true,
+                        updateIntervalHours = config.updateIntervalHours
+                    )
+                }
+                riskDataSourceDao.insertAll(newSources)
+            }
             DebugLog.d(LogTags.SYNC) { "All default sources already exist" }
         }
+        
+        val finalCount = riskDataSourceDao.getEnabledSources().size
+        DebugLog.d(LogTags.SYNC) { "Final source count: $finalCount" }
     }
     
     suspend fun syncAllSources(): List<SyncResult> = withContext(Dispatchers.IO) {
@@ -103,6 +122,22 @@ class RiskDataSyncService(
         
         val sources = riskDataSourceDao.getAutoUpdateSources()
         DebugLog.d(LogTags.SYNC) { "Found ${sources.size} auto-update sources" }
+        
+        if (sources.isEmpty()) {
+            DebugLog.w(LogTags.SYNC) { "No auto-update sources found, initializing defaults..." }
+            initializeDefaultSources()
+            val newSources = riskDataSourceDao.getAutoUpdateSources()
+            DebugLog.d(LogTags.SYNC) { "After init: ${newSources.size} sources" }
+            
+            if (newSources.isEmpty()) {
+                DebugLog.e(LogTags.SYNC) { "Still no sources after initialization!" }
+                return@withContext emptyList<SyncResult>()
+            }
+            
+            return@withContext newSources.map { source ->
+                syncSource(source)
+            }
+        }
         
         val results = mutableListOf<SyncResult>()
         
@@ -268,6 +303,12 @@ class RiskDataSyncService(
             .filter { it.isNotBlank() && !it.startsWith("#") }
             .map { line ->
                 val domain = line.trim().lowercase()
+                    .removePrefix("0.0.0.0 ")
+                    .removePrefix("127.0.0.1 ")
+                    .trim()
+                    .split("#")[0]
+                    .trim()
+                
                 MaliciousDomainEntity(
                     domain = domain,
                     threatType = MaliciousDomainEntity.THREAT_MALWARE,
@@ -275,6 +316,7 @@ class RiskDataSyncService(
                     riskLevel = MaliciousDomainEntity.THREAT_RISK_LEVEL_HIGH
                 )
             }
+            .filter { it.domain.contains(".") && it.domain.length > 3 }
             .distinctBy { it.domain }
         
         DebugLog.d(LogTags.SYNC) { "Parsed ${domains.size} unique malicious domains" }
@@ -288,57 +330,99 @@ class RiskDataSyncService(
     private suspend fun parseAndSavePhishingUrls(sourceId: String, data: String): Int {
         DebugLog.d(LogTags.SYNC) { "Parsing phishing URLs for $sourceId" }
         
-        val type = object : TypeToken<List<PhishTankResponse>>() {}.type
-        val phishingList: List<PhishTankResponse> = gson.fromJson(data, type)
-        
-        DebugLog.d(LogTags.SYNC) { "Parsed ${phishingList.size} phishing entries" }
-        
-        val domains = phishingList
-            .filter { it.verified == "yes" && it.online == "yes" }
-            .mapNotNull { entry ->
-                extractDomain(entry.url)?.let { domain ->
-                    MaliciousDomainEntity(
-                        domain = domain.lowercase(),
-                        threatType = MaliciousDomainEntity.THREAT_PHISHING,
-                        sourceId = sourceId,
-                        riskLevel = MaliciousDomainEntity.THREAT_RISK_LEVEL_HIGH
-                    )
+        try {
+            val type = object : TypeToken<List<PhishTankResponse>>() {}.type
+            val phishingList: List<PhishTankResponse> = gson.fromJson(data, type)
+            
+            DebugLog.d(LogTags.SYNC) { "Parsed ${phishingList.size} phishing entries" }
+            
+            val domains = phishingList
+                .filter { it.verified == "yes" && it.online == "yes" }
+                .mapNotNull { entry ->
+                    extractDomain(entry.url)?.let { domain ->
+                        MaliciousDomainEntity(
+                            domain = domain.lowercase(),
+                            threatType = MaliciousDomainEntity.THREAT_PHISHING,
+                            sourceId = sourceId,
+                            riskLevel = MaliciousDomainEntity.THREAT_RISK_LEVEL_HIGH
+                        )
+                    }
                 }
-            }
-            .distinctBy { it.domain }
-        
-        DebugLog.d(LogTags.SYNC) { "Extracted ${domains.size} unique phishing domains" }
-        
-        maliciousDomainDao.replaceDomainsForSource(sourceId, domains)
-        return domains.size
+                .distinctBy { it.domain }
+            
+            DebugLog.d(LogTags.SYNC) { "Extracted ${domains.size} unique phishing domains" }
+            
+            maliciousDomainDao.replaceDomainsForSource(sourceId, domains)
+            return domains.size
+        } catch (e: Exception) {
+            DebugLog.e(LogTags.SYNC, "Failed to parse phishing data", e)
+            val domains = data.lines()
+                .filter { it.isNotBlank() && !it.startsWith("#") }
+                .mapNotNull { line ->
+                    val url = line.trim()
+                    extractDomain(url)?.let { domain ->
+                        MaliciousDomainEntity(
+                            domain = domain.lowercase(),
+                            threatType = MaliciousDomainEntity.THREAT_PHISHING,
+                            sourceId = sourceId,
+                            riskLevel = MaliciousDomainEntity.THREAT_RISK_LEVEL_HIGH
+                        )
+                    }
+                }
+                .distinctBy { it.domain }
+            
+            maliciousDomainDao.replaceDomainsForSource(sourceId, domains)
+            return domains.size
+        }
     }
     
     private suspend fun parseAndSaveMalwareUrls(sourceId: String, data: String): Int {
         DebugLog.d(LogTags.SYNC) { "Parsing malware URLs for $sourceId" }
         
-        val response = gson.fromJson(data, com.clearbrowser.network.dto.UrlHausResponse::class.java)
-        
-        val urls = response.urls ?: emptyList()
-        DebugLog.d(LogTags.SYNC) { "Parsed ${urls.size} malware URL entries" }
-        
-        val domains = urls
-            .filter { it.urlStatus == "online" }
-            .mapNotNull { entry ->
-                extractDomain(entry.url)?.let { domain ->
-                    MaliciousDomainEntity(
-                        domain = domain.lowercase(),
-                        threatType = MaliciousDomainEntity.THREAT_MALWARE,
-                        sourceId = sourceId,
-                        riskLevel = MaliciousDomainEntity.THREAT_RISK_LEVEL_HIGH
-                    )
+        try {
+            val response = gson.fromJson(data, com.clearbrowser.network.dto.UrlHausResponse::class.java)
+            
+            val urls = response.urls ?: emptyList()
+            DebugLog.d(LogTags.SYNC) { "Parsed ${urls.size} malware URL entries" }
+            
+            val domains = urls
+                .filter { it.urlStatus == "online" }
+                .mapNotNull { entry ->
+                    extractDomain(entry.url)?.let { domain ->
+                        MaliciousDomainEntity(
+                            domain = domain.lowercase(),
+                            threatType = MaliciousDomainEntity.THREAT_MALWARE,
+                            sourceId = sourceId,
+                            riskLevel = MaliciousDomainEntity.THREAT_RISK_LEVEL_HIGH
+                        )
+                    }
                 }
-            }
-            .distinctBy { it.domain }
-        
-        DebugLog.d(LogTags.SYNC) { "Extracted ${domains.size} unique malware domains" }
-        
-        maliciousDomainDao.replaceDomainsForSource(sourceId, domains)
-        return domains.size
+                .distinctBy { it.domain }
+            
+            DebugLog.d(LogTags.SYNC) { "Extracted ${domains.size} unique malware domains" }
+            
+            maliciousDomainDao.replaceDomainsForSource(sourceId, domains)
+            return domains.size
+        } catch (e: Exception) {
+            DebugLog.e(LogTags.SYNC, "Failed to parse malware data as JSON, trying text format", e)
+            
+            val domains = data.lines()
+                .filter { it.isNotBlank() && !it.startsWith("#") }
+                .mapNotNull { line ->
+                    extractDomain(line.trim())?.let { domain ->
+                        MaliciousDomainEntity(
+                            domain = domain.lowercase(),
+                            threatType = MaliciousDomainEntity.THREAT_MALWARE,
+                            sourceId = sourceId,
+                            riskLevel = MaliciousDomainEntity.THREAT_RISK_LEVEL_HIGH
+                        )
+                    }
+                }
+                .distinctBy { it.domain }
+            
+            maliciousDomainDao.replaceDomainsForSource(sourceId, domains)
+            return domains.size
+        }
     }
     
     private suspend fun parseAndSaveTrackingDomains(sourceId: String, data: String): Int {
@@ -437,6 +521,12 @@ class RiskDataSyncService(
     
     suspend fun needsSync(): Boolean = withContext(Dispatchers.IO) {
         val sources = riskDataSourceDao.getAutoUpdateSources()
+        
+        if (sources.isEmpty()) {
+            DebugLog.d(LogTags.SYNC) { "No sources found, needs sync" }
+            return@withContext true
+        }
+        
         val now = System.currentTimeMillis()
         
         val needsSync = sources.any { source ->

@@ -1858,6 +1858,142 @@ class SecureWebView @JvmOverloads constructor(
                 if (window.novelRedirectBlocker) return;
                 window.novelRedirectBlocker = true;
                 
+                var blockedClassPrefixes = {};
+                var createElementCallCount = {};
+                var lastCreateTime = {};
+                var rapidCreateThreshold = 30;
+                var rapidCreateTimeWindow = 1000;
+                var totalDivCreateCount = 0;
+                var lastDivCreateTime = 0;
+                var divCreateRateLimit = 50;
+                var divCreateTimeWindow = 1000;
+                var isBlocked = false;
+                var blockedScriptPatterns = [];
+                
+                function getCallerScript() {
+                    try {
+                        var stack = new Error().stack || '';
+                        var lines = stack.split('\n');
+                        for (var i = 0; i < lines.length; i++) {
+                            var line = lines[i];
+                            if (line.indexOf('createElement') === -1 && 
+                                line.indexOf('injectNovelSiteRedirectBlocker') === -1 &&
+                                line.indexOf('at ') !== -1) {
+                                var match = line.match(/(https?:\/\/[^\s:]+|file:\/\/[^\s:]+)/);
+                                if (match) {
+                                    return match[1].split('/').pop().split('?')[0];
+                                }
+                            }
+                        }
+                    } catch(e) {}
+                    return 'unknown';
+                }
+                
+                function shouldBlockDivCreation() {
+                    var now = Date.now();
+                    
+                    if (now - lastDivCreateTime > divCreateTimeWindow) {
+                        totalDivCreateCount = 0;
+                        lastDivCreateTime = now;
+                    }
+                    
+                    totalDivCreateCount++;
+                    
+                    if (totalDivCreateCount > divCreateRateLimit) {
+                        if (!isBlocked) {
+                            console.log('[ClearBrowser] Blocked rapid div creation, count: ' + totalDivCreateCount);
+                            isBlocked = true;
+                        }
+                        return true;
+                    }
+                    
+                    return false;
+                }
+                
+                var originalCreateElement = document.createElement.bind(document);
+                document.createElement = function(tagName, options) {
+                    var upperTag = (tagName || '').toUpperCase();
+                    
+                    if (upperTag === 'DIV' || upperTag === 'SECTION' || upperTag === 'ASIDE') {
+                        if (shouldBlockDivCreation()) {
+                            return document.createComment('blocked-ad-element');
+                        }
+                    }
+                    
+                    return originalCreateElement(tagName, options);
+                };
+                
+                var originalAppendChild = Element.prototype.appendChild;
+                Element.prototype.appendChild = function(child) {
+                    try {
+                        if (child && child.nodeType === 1) {
+                            var tagName = (child.tagName || '').toUpperCase();
+                            if (tagName === 'DIV' || tagName === 'SECTION' || tagName === 'ASIDE') {
+                                if (isBlocked) {
+                                    console.log('[ClearBrowser] Blocked appendChild for div');
+                                    return child;
+                                }
+                            }
+                        }
+                    } catch(e) {}
+                    
+                    return originalAppendChild.call(this, child);
+                };
+                
+                var originalInsertBefore = Element.prototype.insertBefore;
+                Element.prototype.insertBefore = function(child, reference) {
+                    try {
+                        if (child && child.nodeType === 1) {
+                            var tagName = (child.tagName || '').toUpperCase();
+                            if (tagName === 'DIV' || tagName === 'SECTION' || tagName === 'ASIDE') {
+                                if (isBlocked) {
+                                    console.log('[ClearBrowser] Blocked insertBefore for div');
+                                    return child;
+                                }
+                            }
+                        }
+                    } catch(e) {}
+                    
+                    return originalInsertBefore.call(this, child, reference);
+                };
+                
+                var innerHTMLDescriptor = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+                if (innerHTMLDescriptor && innerHTMLDescriptor.set) {
+                    var originalInnerHTMLSetter = innerHTMLDescriptor.set;
+                    Object.defineProperty(Element.prototype, 'innerHTML', {
+                        set: function(value) {
+                            try {
+                                if (isBlocked && value && typeof value === 'string') {
+                                    var lower = value.toLowerCase();
+                                    if (lower.indexOf('<div') !== -1 || lower.indexOf('<section') !== -1 || lower.indexOf('<aside') !== -1) {
+                                        console.log('[ClearBrowser] Blocked innerHTML with div');
+                                        return;
+                                    }
+                                }
+                            } catch(e) {}
+                            return originalInnerHTMLSetter.call(this, value);
+                        },
+                        get: innerHTMLDescriptor.get
+                    });
+                }
+                
+                var originalInsertAdjacentHTML = Element.prototype.insertAdjacentHTML;
+                Element.prototype.insertAdjacentHTML = function(position, text) {
+                    try {
+                        if (isBlocked && text && typeof text === 'string') {
+                            var lower = text.toLowerCase();
+                            if (lower.indexOf('<div') !== -1 || lower.indexOf('<section') !== -1 || lower.indexOf('<aside') !== -1) {
+                                console.log('[ClearBrowser] Blocked insertAdjacentHTML with div');
+                                return;
+                            }
+                        }
+                    } catch(e) {}
+                    
+                    return originalInsertAdjacentHTML.call(this, position, text);
+                };
+                
+                console.log('[ClearBrowser] Element creation interceptor activated');
+                
                 var CLICKJACKING_CONFIG = {
                     MIN_OPACITY_THRESHOLD: 0.15,
                     MIN_ZINDEX_FOR_OVERLAY: 5,
@@ -2000,10 +2136,16 @@ class SecureWebView @JvmOverloads constructor(
                         if (!className) return false;
                         var lower = className.toLowerCase();
                         
-                        if (/^[a-z]{8,12}$/.test(lower)) {
-                            var hasVowel = /[aeiou]/.test(lower);
-                            var hasConsonantCluster = /[^aeiou]{3,}/.test(lower);
-                            if (!hasVowel || hasConsonantCluster) {
+                        if (/^[a-z]{7,15}$/.test(lower)) {
+                            var vowelCount = (lower.match(/[aeiou]/g) || []).length;
+                            var length = lower.length;
+                            var vowelRatio = vowelCount / length;
+                            
+                            if (vowelRatio < 0.35) {
+                                return true;
+                            }
+                            
+                            if (/[^aeiou]{4,}/.test(lower)) {
                                 return true;
                             }
                         }
@@ -2031,7 +2173,7 @@ class SecureWebView @JvmOverloads constructor(
                     
                     var suspiciousBatches = [];
                     for (var prefix in classCounts) {
-                        if (classCounts[prefix] > 20) {
+                        if (classCounts[prefix] > 10) {
                             suspiciousBatches.push(prefix);
                         }
                     }
@@ -2041,9 +2183,49 @@ class SecureWebView @JvmOverloads constructor(
                         for (var i = 0; i < suspiciousBatches.length; i++) {
                             var elements = document.querySelectorAll('[class^="' + suspiciousBatches[i] + '"]');
                             for (var j = 0; j < elements.length; j++) {
-                                if (isClickjackingElement(elements[j])) {
-                                    elements[j].remove();
+                                var el = elements[j];
+                                if (isClickjackingElement(el)) {
+                                    el.remove();
+                                    continue;
                                 }
+                                
+                                try {
+                                    var style = window.getComputedStyle(el);
+                                    var display = style.getPropertyValue('display');
+                                    var visibility = style.getPropertyValue('visibility');
+                                    
+                                    if (display === 'none' || visibility === 'hidden') continue;
+                                    
+                                    var position = style.getPropertyValue('position');
+                                    if (position === 'fixed' || position === 'absolute') {
+                                        el.remove();
+                                        console.log('[ClearBrowser] Removed batch ad element: ' + el.tagName + '.' + suspiciousBatches[i]);
+                                        continue;
+                                    }
+                                    
+                                    var links = el.querySelectorAll('a[href]');
+                                    if (links.length > 0) {
+                                        el.remove();
+                                        console.log('[ClearBrowser] Removed batch ad container with links: ' + el.tagName + '.' + suspiciousBatches[i]);
+                                        continue;
+                                    }
+                                    
+                                    var images = el.querySelectorAll('img');
+                                    if (images.length > 0) {
+                                        el.remove();
+                                        console.log('[ClearBrowser] Removed batch ad container with images: ' + el.tagName + '.' + suspiciousBatches[i]);
+                                        continue;
+                                    }
+                                    
+                                    var textContent = (el.textContent || '').trim();
+                                    if (textContent.length < 20) {
+                                        var rect = el.getBoundingClientRect();
+                                        if (rect.width > 100 || rect.height > 50) {
+                                            el.remove();
+                                            console.log('[ClearBrowser] Removed empty batch ad container: ' + el.tagName + '.' + suspiciousBatches[i]);
+                                        }
+                                    }
+                                } catch(e) {}
                             }
                         }
                     }
@@ -2080,12 +2262,14 @@ class SecureWebView @JvmOverloads constructor(
                 
                 var observer = new MutationObserver(function(mutations) {
                     var hasSuspiciousChanges = false;
+                    var immediateRemove = [];
+                    
                     for (var i = 0; i < mutations.length; i++) {
                         var mutation = mutations[i];
                         if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
                             for (var j = 0; j < mutation.addedNodes.length; j++) {
                                 var node = mutation.addedNodes[j];
-                                if (node.nodeType === 1 && (node.tagName === 'DIV' || node.tagName === 'A')) {
+                                if (node.nodeType === 1 && (node.tagName === 'DIV' || node.tagName === 'A' || node.tagName === 'SECTION' || node.tagName === 'ASIDE')) {
                                     var style = node.getAttribute && node.getAttribute('style');
                                     if (style && style.indexOf('position:fixed') !== -1 && style.indexOf('opacity') !== -1) {
                                         hasSuspiciousChanges = true;
@@ -2093,9 +2277,29 @@ class SecureWebView @JvmOverloads constructor(
                                     }
                                     
                                     var className = (node.className || '').toString();
-                                    if (className && /^[a-z]{8,12}$/i.test(className) && !/[aeiou]/i.test(className)) {
+                                    if (className && /^[a-z]{8,12}$/i.test(className)) {
+                                        var lower = className.toLowerCase();
+                                        var hasVowel = /[aeiou]/.test(lower);
+                                        var hasConsonantCluster = /[^aeiou]{3,}/.test(lower);
+                                        
+                                        if (!hasVowel || hasConsonantCluster) {
+                                            try {
+                                                var computedStyle = window.getComputedStyle(node);
+                                                var position = computedStyle.getPropertyValue('position');
+                                                if (position === 'fixed' || position === 'absolute') {
+                                                    immediateRemove.push(node);
+                                                    console.log('[ClearBrowser] Immediate remove suspicious element: ' + node.tagName + '.' + className);
+                                                } else {
+                                                    hasSuspiciousChanges = true;
+                                                }
+                                            } catch(e) {
+                                                hasSuspiciousChanges = true;
+                                            }
+                                        }
+                                    }
+                                    
+                                    if (/^[a-z]{6,12}_[a-z]$/i.test(className)) {
                                         hasSuspiciousChanges = true;
-                                        break;
                                     }
                                 }
                             }
@@ -2103,8 +2307,15 @@ class SecureWebView @JvmOverloads constructor(
                         if (hasSuspiciousChanges) break;
                     }
                     
+                    for (var i = 0; i < immediateRemove.length; i++) {
+                        try {
+                            immediateRemove[i].remove();
+                        } catch(e) {}
+                    }
+                    
                     if (hasSuspiciousChanges) {
                         removeClickjackingElements();
+                        scanForBatchPatterns();
                     }
                 });
                 

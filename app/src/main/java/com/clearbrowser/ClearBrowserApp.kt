@@ -12,6 +12,7 @@ import com.clearbrowser.security.malicious.MaliciousLinkDetector
 import com.clearbrowser.security.privacy.TrackingBlocker
 import com.clearbrowser.security.whitelist.SiteWhitelistManager
 import com.clearbrowser.service.RulesUpdateService
+import com.clearbrowser.sync.RiskDataSyncService
 import com.clearbrowser.sync.RiskDataSyncWorker
 import com.clearbrowser.util.DebugLog
 import com.clearbrowser.util.GlobalExceptionHandler
@@ -23,19 +24,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * ClearBrowser Application
- * 
- * Main application class for ClearBrowser, responsible for:
- * - Initializing security modules (AdBlocker, MaliciousLinkDetector, TrackingBlocker)
- * - Setting up ThreatDetectionEngine with filter rules
- * - Scheduling risk data synchronization
- * - Creating notification channels
- * - Managing application-wide dependencies via Hilt
- * 
- * @author ClearBrowser Team
- * @since 1.0.0
- */
 @HiltAndroidApp
 class ClearBrowserApp : Application() {
 
@@ -66,20 +54,10 @@ class ClearBrowserApp : Application() {
 
         createNotificationChannels()
         initSecurityModules()
-        initRiskDataSync()
+        initRiskDataSources()
         checkAndScheduleUpdate()
     }
 
-    /**
-     * Initializes all security modules asynchronously.
-     * 
-     * This includes:
-     * - Site whitelist manager
-     * - Ad blocker engine with filter rules
-     * - Malicious link detector with blacklist
-     * - Tracking blocker with tracker list
-     * - Threat detection engine with all rules
-     */
     private fun initSecurityModules() {
         DebugLog.d(LogTags.APP) { "Initializing security modules" }
         
@@ -105,12 +83,6 @@ class ClearBrowserApp : Application() {
         }
     }
     
-    /**
-     * Initializes the ThreatDetectionEngine with all available rules.
-     * 
-     * Loads filter rules, user rules, and malicious domains from the database
-     * and initializes the engine for threat detection.
-     */
     private suspend fun initThreatDetectionEngine() {
         try {
             val filterRules = database.filterRuleDao().getAllEnabledRules()
@@ -137,27 +109,35 @@ class ClearBrowserApp : Application() {
         }
     }
 
-    /**
-     * Initializes periodic risk data synchronization.
-     * 
-     * Schedules a Worker to sync risk data every 24 hours.
-     */
-    private fun initRiskDataSync() {
-        DebugLog.d(LogTags.APP) { "Initializing risk data sync" }
+    private fun initRiskDataSources() {
+        DebugLog.d(LogTags.APP) { "Initializing risk data sources" }
         
         applicationScope.launch {
             try {
+                val syncService = RiskDataSyncService(
+                    context = this@ClearBrowserApp,
+                    riskDataSourceDao = database.riskDataSourceDao(),
+                    maliciousDomainDao = database.maliciousDomainDao()
+                )
+                
+                syncService.initializeDefaultSources()
+                
+                val sources = database.riskDataSourceDao().getEnabledSources()
+                DebugLog.d(LogTags.APP) { "Initialized ${sources.size} risk data sources" }
+                
                 RiskDataSyncWorker.schedulePeriodic(this@ClearBrowserApp, 24)
                 DebugLog.d(LogTags.APP) { "Risk data sync scheduled" }
+                
+                if (syncService.needsSync()) {
+                    DebugLog.d(LogTags.APP) { "Starting initial risk data sync" }
+                    RiskDataSyncWorker.syncNow(this@ClearBrowserApp)
+                }
             } catch (e: Exception) {
-                DebugLog.e(LogTags.APP, "Failed to schedule risk data sync", e)
+                DebugLog.e(LogTags.APP, "Failed to initialize risk data sources", e)
             }
         }
     }
 
-    /**
-     * Checks if rules need updating and starts the update service if necessary.
-     */
     private fun checkAndScheduleUpdate() {
         applicationScope.launch {
             if (RulesUpdateService.shouldUpdate(this@ClearBrowserApp)) {
@@ -169,14 +149,6 @@ class ClearBrowserApp : Application() {
         }
     }
 
-    /**
-     * Creates notification channels for Android O and above.
-     * 
-     * Channels created:
-     * - Rules update notifications
-     * - Download progress notifications
-     * - Data sync notifications
-     */
     private fun createNotificationChannels() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             DebugLog.d(LogTags.APP) { "Creating notification channels" }
@@ -217,21 +189,11 @@ class ClearBrowserApp : Application() {
         }
     }
 
-    /**
-     * Manually triggers a rules update.
-     * 
-     * Starts the RulesUpdateService to check for and download new rules.
-     */
     fun triggerRulesUpdate() {
         DebugLog.d(LogTags.APP) { "Triggering rules update" }
         RulesUpdateService.start(this)
     }
     
-    /**
-     * Manually triggers a risk data synchronization.
-     * 
-     * Starts an immediate sync of risk data from configured sources.
-     */
     fun triggerRiskDataSync() {
         DebugLog.d(LogTags.APP) { "Triggering risk data sync" }
         RiskDataSyncWorker.syncNow(this)
