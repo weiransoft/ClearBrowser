@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#2196F3</color>
+    <color name="primary_dark">#1976D2</color>
+    <color name="primary_light">#BBDEFB</color>
+    <color name="accent">#FF5722</color>
+    
+    <color name="background">#FFFFFF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="error">#F44336</color>
+    
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_hint">#9E9E9E</color>
+    
+    <color name="divider">#BDBDBD</color>
+    <color name="icon">#757575</color>
+    
+    <color name="status_safe">#4CAF50</color>
+    <color name="status_warning">#FF9800</color>
+    <color name="status_danger">#F44336</color>
+    
+    <color name="blocked_bg">#FFF3E0</color>
+    <color name="blocked_text">#E65100</color>
+    
+    <color name="selection_highlight">#33FF0000</color>
+    <color name="selection_border">#FF0000</color>
+    
+    <color name="ic_launcher_background">#2196F3</color>
+</resources>

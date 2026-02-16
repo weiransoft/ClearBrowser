@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <PreferenceCategory android:title="反诈防护">
+        
+        <SwitchPreferenceCompat
+            android:key="anti_fraud_enabled"
+            android:title="启用反诈防护"
+            android:summary="检测钓鱼网站、诈骗链接等网络诈骗行为"
+            android:defaultValue="true" />
+        
+        <SwitchPreferenceCompat
+            android:key="phishing_detection"
+            android:title="钓鱼网站检测"
+            android:summary="识别仿冒银行、支付等钓鱼网站"
+            android:defaultValue="true"
+            android:dependency="anti_fraud_enabled" />
+        
+        <SwitchPreferenceCompat
+            android:key="fraud_link_detection"
+            android:title="诈骗链接检测"
+            android:summary="检测短信、社交软件中的诈骗链接"
+            android:defaultValue="true"
+            android:dependency="anti_fraud_enabled" />
+        
+        <SwitchPreferenceCompat
+            android:key="risk_website_warning"
+            android:title="风险网站预警"
+            android:summary="访问高风险网站时弹出警告"
+            android:defaultValue="true"
+            android:dependency="anti_fraud_enabled" />
+        
+        <Preference
+            android:key="anti_fraud_api_config"
+            android:title="API 配置"
+            android:summary="配置威胁情报 API 密钥"
+            android:dependency="anti_fraud_enabled" />
+        
+        <Preference
+            android:key="anti_fraud_stats"
+            android:title="防护统计"
+            android:summary="查看反诈防护统计数据"
+            android:dependency="anti_fraud_enabled" />
+        
+    </PreferenceCategory>
+    
+    <PreferenceCategory android:title="广告拦截">
+        
+        <SwitchPreferenceCompat
+            android:key="ad_block_enabled"
+            android:title="启用广告拦截"
+            android:defaultValue="true" />
+        
+        <SwitchPreferenceCompat
+            android:key="block_third_party_ads"
+            android:title="拦截第三方广告"
+            android:defaultValue="true"
+            android:dependency="ad_block_enabled" />
+        
+        <Preference
+            android:key="whitelist"
+            android:title="@string/whitelist_title"
+            android:summary="@string/whitelist_summary" />
+        
+    </PreferenceCategory>
+    
+    <PreferenceCategory android:title="隐私保护">
+        
+        <SwitchPreferenceCompat
+            android:key="tracker_block_enabled"
+            android:title="启用追踪器拦截"
+            android:defaultValue="true" />
+        
+        <SwitchPreferenceCompat
+            android:key="block_analytics"
+            android:title="拦截分析脚本"
+            android:defaultValue="true"
+            android:dependency="tracker_block_enabled" />
+        
+        <SwitchPreferenceCompat
+            android:key="block_social_trackers"
+            android:title="拦截社交媒体追踪器"
+            android:defaultValue="true"
+            android:dependency="tracker_block_enabled" />
+        
+    </PreferenceCategory>
+    
+    <PreferenceCategory android:title="恶意链接防护">
+        
+        <SwitchPreferenceCompat
+            android:key="malicious_link_detection"
+            android:title="启用恶意链接检测"
+            android:defaultValue="true" />
+        
+        <SwitchPreferenceCompat
+            android:key="hidden_link_scan"
+            android:title="扫描隐藏链接"
+            android:defaultValue="true"
+            android:dependency="malicious_link_detection" />
+        
+    </PreferenceCategory>
+    
+    <PreferenceCategory android:title="风险数据同步">
+        
+        <SwitchPreferenceCompat
+            android:key="auto_sync_risk_data"
+            android:title="自动同步风险数据"
+            android:summary="定期同步恶意域名、钓鱼网站等风险数据"
+            android:defaultValue="true" />
+        
+        <ListPreference
+            android:key="sync_interval"
+            android:title="同步频率"
+            android:entries="@array/sync_interval_entries"
+            android:entryValues="@array/sync_interval_values"
+            android:defaultValue="24"
+            android:dependency="auto_sync_risk_data" />
+        
+        <Preference
+            android:key="sync_now"
+            android:title="立即同步"
+            android:summary="点击立即同步风险数据"
+            android:dependency="auto_sync_risk_data" />
+        
+        <Preference
+            android:key="sync_status"
+            android:title="同步状态"
+            android:selectable="false" />
+        
+        <Preference
+            android:key="data_sources"
+            android:title="数据源管理"
+            android:summary="配置风险数据来源" />
+        
+    </PreferenceCategory>
+    
+    <PreferenceCategory android:title="规则更新">
+        
+        <SwitchPreferenceCompat
+            android:key="auto_update_rules"
+            android:title="自动更新规则库"
+            android:defaultValue="true" />
+        
+        <Preference
+            android:key="update_now"
+            android:title="立即更新规则库" />
+        
+        <Preference
+            android:key="last_update"
+            android:title="上次更新时间"
+            android:selectable="false" />
+        
+    </PreferenceCategory>
+    
+    <PreferenceCategory android:title="高级设置">
+        
+        <SwitchPreferenceCompat
+            android:key="javascript_enabled"
+            android:title="启用JavaScript"
+            android:defaultValue="true" />
+        
+        <SwitchPreferenceCompat
+            android:key="show_blocked_count"
+            android:title="显示拦截统计"
+            android:defaultValue="true" />
+        
+    </PreferenceCategory>
+    
+    <PreferenceCategory android:title="隐私与数据">
+        
+        <Preference
+            android:key="view_history"
+            android:title="@string/history_title"
+            android:summary="查看和管理浏览历史" />
+        
+        <Preference
+            android:key="clear_browsing_data"
+            android:title="@string/clear_browsing_data"
+            android:summary="@string/clear_data_summary" />
+        
+    </PreferenceCategory>
+    
+</PreferenceScreen>

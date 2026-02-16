@@ -1,0 +1,127 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2024-01-01",
+  "categories": {
+    "telecom_fraud": {
+      "name": "电信诈骗",
+      "riskWeight": 1.0,
+      "patterns": [
+        {"pattern": "中奖|领取奖金|获得大奖", "weight": 80, "description": "中奖诈骗"},
+        {"pattern": "验证码.*泄露|告知.*验证码", "weight": 90, "description": "验证码诈骗"},
+        {"pattern": "银行卡.*异常|账户.*冻结|解冻.*费用", "weight": 85, "description": "银行账户诈骗"},
+        {"pattern": "公检法|公安局.*调查|涉嫌.*犯罪", "weight": 95, "description": "冒充公检法"},
+        {"pattern": "洗钱|涉案|配合调查", "weight": 90, "description": "涉案诈骗"},
+        {"pattern": "安全账户|监管账户|核查账户", "weight": 85, "description": "虚假账户"},
+        {"pattern": "客服.*退款|订单异常|双倍赔偿", "weight": 75, "description": "客服退款诈骗"},
+        {"pattern": "刷单.*返利|兼职.*刷单|日赚.*元", "weight": 80, "description": "刷单诈骗"},
+        {"pattern": "贷款.*无门槛|秒批|免息.*贷款", "weight": 70, "description": "贷款诈骗"},
+        {"pattern": "投资.*高回报|稳赚不赔|保本保息", "weight": 85, "description": "投资诈骗"},
+        {"pattern": "代缴社保|代办退休|一次性补缴", "weight": 75, "description": "社保代办诈骗"},
+        {"pattern": "注销.*账户|影响.*征信|征信.*记录", "weight": 80, "description": "征信诈骗"}
+      ]
+    },
+    "elderly_fraud": {
+      "name": "老年人诈骗",
+      "riskWeight": 1.2,
+      "patterns": [
+        {"pattern": "养老.*投资|养老公寓|旅居养老", "weight": 80, "description": "养老投资诈骗"},
+        {"pattern": "以房养老|房产.*抵押|房屋.*养老", "weight": 90, "description": "以房养老诈骗"},
+        {"pattern": "保健品.*治疗|包治百病|根治.*病", "weight": 85, "description": "保健品诈骗"},
+        {"pattern": "免费.*体检|免费.*旅游|免费.*讲座", "weight": 70, "description": "免费诱饵"},
+        {"pattern": "专家.*推荐|教授.*研制|院士.*成果", "weight": 75, "description": "专家背书"},
+        {"pattern": "特效药|神药|祖传秘方|宫廷秘方", "weight": 85, "description": "虚假药品"},
+        {"pattern": "延年益寿|长生不老|返老还童", "weight": 80, "description": "虚假功效"},
+        {"pattern": "限时.*优惠|仅剩.*名额|最后.*机会", "weight": 70, "description": "限时促销"},
+        {"pattern": "孝顺.*父母|关爱.*老人|送父母.*礼物", "weight": 65, "description": "情感绑架"},
+        {"pattern": "黄昏恋|老年.*交友|夕阳红.*婚恋", "weight": 75, "description": "黄昏恋诈骗"},
+        {"pattern": "代办.*养老金|一次性.*补缴|退休.*代办", "weight": 80, "description": "养老金代办诈骗"}
+      ]
+    },
+    "healthcare_fraud": {
+      "name": "医疗诈骗",
+      "riskWeight": 1.1,
+      "patterns": [
+        {"pattern": "莆田系|莆田.*医院|莆田.*专科", "weight": 95, "description": "莆田系医院"},
+        {"pattern": "男科.*医院|妇科.*医院|不孕不育.*医院", "weight": 70, "description": "专科医院风险"},
+        {"pattern": "性病.*治疗|尖锐湿疣|生殖器疱疹", "weight": 75, "description": "性病治疗广告"},
+        {"pattern": "无痛人流|人流.*手术|终止妊娠", "weight": 65, "description": "人流广告"},
+        {"pattern": "整形.*美容|美容.*医院|医疗美容", "weight": 60, "description": "医美广告"},
+        {"pattern": "过度.*检查|过度.*治疗|不必要的.*手术", "weight": 80, "description": "过度医疗"},
+        {"pattern": "包治.*痊愈|根治.*疾病|永不复发", "weight": 85, "description": "虚假疗效"},
+        {"pattern": "权威.*专家|顶尖.*医生|国际.*专家", "weight": 70, "description": "虚假专家"},
+        {"pattern": "纳米.*技术|量子.*治疗|干细胞.*疗法", "weight": 75, "description": "伪科学疗法"},
+        {"pattern": "免费.*咨询|在线.*问诊|专家.*在线", "weight": 65, "description": "诱导咨询"},
+        {"pattern": "优惠.*活动|限时.*折扣|治疗.*优惠", "weight": 70, "description": "医疗促销"},
+        {"pattern": "博大|博爱|仁爱|玛丽|玛丽亚|华夏|华康", "weight": 75, "description": "莆田系命名特征"}
+      ]
+    },
+    "investment_scam": {
+      "name": "投资诈骗",
+      "riskWeight": 1.0,
+      "patterns": [
+        {"pattern": "高收益|高回报|年化.*%以上", "weight": 80, "description": "高收益承诺"},
+        {"pattern": "稳赚不赔|保本保息|零风险", "weight": 90, "description": "零风险承诺"},
+        {"pattern": "内部.*消息|内幕.*信息|庄家.*操盘", "weight": 85, "description": "内幕消息"},
+        {"pattern": "老师.*带单|专家.*指导|大师.*推荐", "weight": 80, "description": "带单诈骗"},
+        {"pattern": "虚拟货币|数字货币|区块链.*投资", "weight": 75, "description": "虚拟货币诈骗"},
+        {"pattern": "外汇.*交易|期货.*投资|现货.*交易", "weight": 75, "description": "金融衍生品诈骗"},
+        {"pattern": "原始股|股权.*投资|新三板.*上市", "weight": 80, "description": "股权诈骗"},
+        {"pattern": "P2P.*理财|网络.*借贷|众筹.*投资", "weight": 70, "description": "P2P诈骗"},
+        {"pattern": "拉人头|推荐.*奖励|发展.*下线", "weight": 85, "description": "传销特征"},
+        {"pattern": "静态.*收益|动态.*收益|复利.*滚存", "weight": 80, "description": "资金盘特征"}
+      ]
+    },
+    "pseudo_science": {
+      "name": "伪科普",
+      "riskWeight": 0.9,
+      "patterns": [
+        {"pattern": "量子.*产品|量子.*养生|量子.*治疗", "weight": 85, "description": "量子伪科学"},
+        {"pattern": "纳米.*养生|纳米.*保健|纳米.*理疗", "weight": 80, "description": "纳米伪科学"},
+        {"pattern": "磁疗|远红外|负离子.*保健", "weight": 75, "description": "磁疗伪科学"},
+        {"pattern": "酸碱体质|碱性.*食物|酸性.*体质", "weight": 80, "description": "酸碱体质伪科学"},
+        {"pattern": "排毒.*养颜|排毒.*减肥|淋巴.*排毒", "weight": 70, "description": "排毒伪科学"},
+        {"pattern": "气功.*治病|特异功能|意念.*治疗", "weight": 85, "description": "气功伪科学"},
+        {"pattern": "水疗.*治病|磁化.*水|能量.*水", "weight": 75, "description": "水疗伪科学"},
+        {"pattern": "干细胞.*美容|干细胞.*抗衰|干细胞.*保健", "weight": 80, "description": "干细胞伪科学"},
+        {"pattern": "基因.*检测|基因.*改造|基因.*治疗", "weight": 70, "description": "基因伪科学"},
+        {"pattern": "诺贝尔.*成果|院士.*推荐|国家.*专利", "weight": 75, "description": "虚假荣誉"}
+      ]
+    },
+    "high_pressure_sales": {
+      "name": "高压销售",
+      "riskWeight": 0.7,
+      "patterns": [
+        {"pattern": "仅剩.*名额|最后.*机会|错过.*后悔", "weight": 75, "description": "稀缺性营销"},
+        {"pattern": "限时.*抢购|倒计时|秒杀", "weight": 70, "description": "限时营销"},
+        {"pattern": "原价.*现价|打.*折|立减.*元", "weight": 60, "description": "价格诱惑"},
+        {"pattern": "送.*礼品|赠.*大礼包|免费.*赠送", "weight": 65, "description": "赠品诱惑"},
+        {"pattern": "已.*人购买|好评.*如潮|销量.*领先", "weight": 70, "description": "虚假销量"},
+        {"pattern": "明星.*代言|名人.*推荐|网红.*推荐", "weight": 65, "description": "名人背书"},
+        {"pattern": "不满意.*退款|无效.*退款|七天.*退换", "weight": 60, "description": "虚假承诺"},
+        {"pattern": "货到付款|先验货.*后付款|试用.*满意.*付款", "weight": 70, "description": "货到付款陷阱"}
+      ]
+    }
+  },
+  "riskThresholds": {
+    "safe": 0,
+    "low": 20,
+    "medium": 40,
+    "high": 60,
+    "critical": 80
+  },
+  "actions": {
+    "safe": "allow",
+    "low": "warn",
+    "medium": "warn_prominent",
+    "high": "warn_blocking",
+    "critical": "block"
+  },
+  "warningMessages": {
+    "telecom_fraud": "检测到电信诈骗特征，请谨慎操作！切勿泄露验证码、银行卡密码等敏感信息。",
+    "elderly_fraud": "检测到针对老年人的诈骗特征！请提醒家中老人注意防范，切勿轻信免费活动和高收益承诺。",
+    "healthcare_fraud": "检测到医疗诈骗特征！建议前往正规公立医院就诊，切勿轻信包治百病的宣传。",
+    "investment_scam": "检测到投资诈骗特征！高收益必然伴随高风险，切勿轻信稳赚不赔的承诺。",
+    "pseudo_science": "检测到伪科学内容！请理性判断，切勿轻信量子、纳米等高科技概念的健康产品。",
+    "high_pressure_sales": "检测到高压销售特征！请冷静思考，切勿冲动消费。"
+  }
+}

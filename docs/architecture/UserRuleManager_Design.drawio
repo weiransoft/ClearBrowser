@@ -1,0 +1,142 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    
+    <mxCell id="title" value="手动选择与规则添加模块设计" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="200" y="10" width="400" height="30" as="geometry"/>
+    </mxCell>
+    
+    <!-- 页面元素选择模式 -->
+    <mxCell id="element-selection" value="页面元素选择模式" style="swimlane;horizontal=1;startSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="40" y="50" width="350" height="280" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="step1" value="1. 用户点击&#xa;选择按钮" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="element-selection">
+      <mxGeometry x="20" y="40" width="80" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="step2" value="2. 进入选择&#xa;模式" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="element-selection">
+      <mxGeometry x="120" y="40" width="80" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="step3" value="3. 鼠标悬停&#xa;高亮元素" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="element-selection">
+      <mxGeometry x="220" y="40" width="100" height="50" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="step4" value="4. 点击元素&#xa;生成规则" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="element-selection">
+      <mxGeometry x="20" y="110" width="80" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="step5" value="5. 显示规则&#xa;预览确认" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="element-selection">
+      <mxGeometry x="120" y="110" width="80" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="step6" value="6. 保存规则&#xa;立即生效" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="element-selection">
+      <mxGeometry x="220" y="110" width="100" height="50" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="arrow1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#666666;strokeWidth=2;" edge="1" parent="element-selection" source="step1" target="step2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="arrow2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#666666;strokeWidth=2;" edge="1" parent="element-selection" source="step2" target="step3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="arrow3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#666666;strokeWidth=2;" edge="1" parent="element-selection" source="step3" target="step4">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="arrow4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#666666;strokeWidth=2;" edge="1" parent="element-selection" source="step4" target="step5">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="arrow5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#666666;strokeWidth=2;" edge="1" parent="element-selection" source="step5" target="step6">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="rule-types" value="生成规则类型:&#xa;• CSS选择器规则 (##.ad-banner)&#xa;• URL拦截规则 (||ads.com^)&#xa;• 脚本注入规则 (##+js(...))" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=10;" vertex="1" parent="element-selection">
+      <mxGeometry x="20" y="175" width="300" height="60" as="geometry"/>
+    </mxCell>
+    
+    <!-- 触发拦截模式 -->
+    <mxCell id="trigger-mode" value="触发拦截模式" style="swimlane;horizontal=1;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="410" y="50" width="350" height="280" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="trigger1" value="弹窗被拦截&#xa;→ 添加规则" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontStyle=1;" vertex="1" parent="trigger-mode">
+      <mxGeometry x="20" y="40" width="100" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="trigger2" value="重定向被拦截&#xa;→ 添加规则" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontStyle=1;" vertex="1" parent="trigger-mode">
+      <mxGeometry x="130" y="40" width="100" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="trigger3" value="广告被拦截&#xa;→ 添加规则" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontStyle=1;" vertex="1" parent="trigger-mode">
+      <mxGeometry x="240" y="40" width="90" height="50" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="trigger4" value="恶意链接检测&#xa;→ 加入黑名单" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;" vertex="1" parent="trigger-mode">
+      <mxGeometry x="20" y="100" width="100" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="trigger5" value="追踪器拦截&#xa;→ 添加规则" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;" vertex="1" parent="trigger-mode">
+      <mxGeometry x="130" y="100" width="100" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="trigger6" value="隐藏链接&#xa;→ 加入黑名单" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1;" vertex="1" parent="trigger-mode">
+      <mxGeometry x="240" y="100" width="90" height="50" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="snackbar-demo" value="快速操作Snackbar示例:&#xa;┌─────────────────────────────────┐&#xa;│ 已拦截弹窗: ads.example.com     │&#xa;│                    [添加规则]   │&#xa;└─────────────────────────────────┘" style="text;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=9;fontFamily=Courier New;" vertex="1" parent="trigger-mode">
+      <mxGeometry x="20" y="160" width="300" height="70" as="geometry"/>
+    </mxCell>
+    
+    <!-- 规则生成策略 -->
+    <mxCell id="rule-generation" value="规则生成策略" style="swimlane;horizontal=1;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="40" y="350" width="350" height="200" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="gen1" value="基于ID生成&#xa;###ad-banner" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="rule-generation">
+      <mxGeometry x="20" y="40" width="100" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="gen2" value="基于类名生成&#xa;##div.ad-container" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="rule-generation">
+      <mxGeometry x="130" y="40" width="100" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="gen3" value="基于域名生成&#xa;||ads.com^" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="rule-generation">
+      <mxGeometry x="240" y="40" width="90" height="45" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="gen4" value="智能特征检测&#xa;包含ad/banner等关键词" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="rule-generation">
+      <mxGeometry x="20" y="95" width="100" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="gen5" value="子元素分析&#xa;img/iframe链接提取" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="rule-generation">
+      <mxGeometry x="130" y="95" width="100" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="gen6" value="多规则建议&#xa;供用户选择" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="rule-generation">
+      <mxGeometry x="240" y="95" width="90" height="45" as="geometry"/>
+    </mxCell>
+    
+    <!-- 规则管理界面 -->
+    <mxCell id="rule-management" value="规则管理界面" style="swimlane;horizontal=1;startSize=30;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="410" y="350" width="350" height="200" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="mgmt1" value="规则列表&#xa;• 显示所有用户规则&#xa;• 启用/禁用开关&#xa;• 编辑/删除操作" style="text;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=10;" vertex="1" parent="rule-management">
+      <mxGeometry x="20" y="40" width="150" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="mgmt2" value="规则分类&#xa;• 广告规则&#xa;• 弹窗规则&#xa;• 追踪器规则&#xa;• 自定义规则" style="text;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=10;" vertex="1" parent="rule-management">
+      <mxGeometry x="180" y="40" width="150" height="70" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="mgmt3" value="统计信息&#xa;• 命中次数&#xa;• 最后命中时间&#xa;• 规则来源" style="text;html=1;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=10;" vertex="1" parent="rule-management">
+      <mxGeometry x="20" y="120" width="150" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="mgmt4" value="导入/导出&#xa;• 导出规则列表&#xa;• 导入规则文件&#xa;• 云端同步" style="text;html=1;strokeColor=#82b366;fillColor=#d5e8d4;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=10;" vertex="1" parent="rule-management">
+      <mxGeometry x="180" y="120" width="150" height="60" as="geometry"/>
+    </mxCell>
+    
+    <!-- UI界面示意 -->
+    <mxCell id="ui-demo" value="UI界面示意" style="swimlane;horizontal=1;startSize=30;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="40" y="570" width="720" height="150" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="ui-select-mode" value="选择模式界面:&#xa;┌─────────────────────────────────────┐&#xa;│ 点击要屏蔽的广告元素 | [取消]       │&#xa;├─────────────────────────────────────┤&#xa;│                                     │&#xa;│   ┏━━━━━━━━━━━━━┓                  │&#xa;│   ┃ [广告元素]   ┃ ← 红色高亮边框   │&#xa;│   ┗━━━━━━━━━━━━━┛                  │&#xa;│                                     │&#xa;└─────────────────────────────────────┘" style="text;html=1;strokeColor=#d6b656;fillColor=#fff2cc;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=9;fontFamily=Courier New;" vertex="1" parent="ui-demo">
+      <mxGeometry x="20" y="40" width="330" height="100" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="ui-rule-dialog" value="规则预览对话框:&#xa;┌─────────────────────────────────────┐&#xa;│ 添加拦截规则                        │&#xa;├─────────────────────────────────────┤&#xa;│ 建议规则:                           │&#xa;│ ◉ ##div.ad-banner                  │&#xa;│ ○ ||ads.example.com^               │&#xa;│                                     │&#xa;│ 自定义: [________________]          │&#xa;│           [取消]  [保存并屏蔽]      │&#xa;└─────────────────────────────────────┘" style="text;html=1;strokeColor=#d6b656;fillColor=#fff2cc;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=9;fontFamily=Courier New;" vertex="1" parent="ui-demo">
+      <mxGeometry x="370" y="40" width="330" height="100" as="geometry"/>
+    </mxCell>
+    
+  </root>
+</mxGraphModel>

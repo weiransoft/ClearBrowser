@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <item
+        android:id="@+id/action_reading_mode"
+        android:icon="@drawable/ic_book"
+        android:title="阅读模式" />
+    
+    <item
+        android:id="@+id/action_select_element"
+        android:icon="@drawable/ic_select"
+        android:title="@string/select_element_mode" />
+    
+    <item
+        android:id="@+id/action_user_rules"
+        android:icon="@drawable/ic_edit"
+        android:title="@string/user_rules" />
+    
+    <item
+        android:id="@+id/action_set_homepage"
+        android:icon="@drawable/ic_home"
+        android:title="设为主页" />
+    
+    <item
+        android:id="@+id/action_refresh"
+        android:icon="@drawable/ic_refresh"
+        android:title="刷新" />
+    
+    <item
+        android:id="@+id/action_share"
+        android:icon="@drawable/ic_share"
+        android:title="@string/share" />
+    
+    <item
+        android:id="@+id/action_history"
+        android:icon="@drawable/ic_history"
+        android:title="@string/history_title" />
+    
+    <item
+        android:id="@+id/action_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/settings" />
+    
+</menu>

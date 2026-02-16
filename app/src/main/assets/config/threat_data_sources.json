@@ -1,0 +1,189 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2024-01-01",
+  "sources": [
+    {
+      "id": "phishtank",
+      "name": "PhishTank",
+      "type": "PHISHING",
+      "url": "https://data.phishtank.com/data/online-valid.json",
+      "format": "JSON",
+      "updateIntervalHours": 6,
+      "enabled": true,
+      "description": "社区驱动的钓鱼网站数据库，包含用户提交验证的钓鱼URL",
+      "threatLevel": 85,
+      "coverage": "全球"
+    },
+    {
+      "id": "urlhaus",
+      "name": "URLhaus",
+      "type": "MALWARE",
+      "url": "https://urlhaus.abuse.ch/downloads/text/",
+      "format": "TEXT",
+      "updateIntervalHours": 12,
+      "enabled": true,
+      "description": "Abuse.ch维护的恶意软件URL数据库",
+      "threatLevel": 90,
+      "coverage": "全球"
+    },
+    {
+      "id": "openphish",
+      "name": "OpenPhish",
+      "type": "PHISHING",
+      "url": "https://openphish.com/feed.txt",
+      "format": "TEXT",
+      "updateIntervalHours": 6,
+      "enabled": true,
+      "description": "自动化钓鱼网站检测服务",
+      "threatLevel": 85,
+      "coverage": "全球"
+    },
+    {
+      "id": "malwaredomainlist",
+      "name": "Malware Domain List",
+      "type": "MALWARE",
+      "url": "https://www.malwaredomainlist.com/hostslist/hosts.txt",
+      "format": "TEXT",
+      "updateIntervalHours": 24,
+      "enabled": true,
+      "description": "恶意软件域名黑名单",
+      "threatLevel": 90,
+      "coverage": "全球"
+    },
+    {
+      "id": "easylist_ads",
+      "name": "EasyList",
+      "type": "AD",
+      "url": "https://easylist-downloads.adblockplus.org/easylist.txt",
+      "format": "TEXT",
+      "updateIntervalHours": 24,
+      "enabled": true,
+      "description": "广告拦截过滤规则列表",
+      "threatLevel": 50,
+      "coverage": "全球"
+    },
+    {
+      "id": "easyprivacy",
+      "name": "EasyPrivacy",
+      "type": "TRACKER",
+      "url": "https://easylist-downloads.adblockplus.org/easyprivacy.txt",
+      "format": "TEXT",
+      "updateIntervalHours": 24,
+      "enabled": true,
+      "description": "追踪器拦截过滤规则列表",
+      "threatLevel": 60,
+      "coverage": "全球"
+    },
+    {
+      "id": "cn_malicious_domains",
+      "name": "CN Malicious Domains",
+      "type": "FRAUD",
+      "url": "https://raw.githubusercontent.com/privacy-protection-tools/dead-horse/master/anti-adblock-killer-filters.txt",
+      "format": "TEXT",
+      "updateIntervalHours": 24,
+      "enabled": true,
+      "description": "中国恶意域名列表",
+      "threatLevel": 85,
+      "coverage": "中国"
+    }
+  ],
+  "apiServices": [
+    {
+      "id": "threatbook",
+      "name": "微步在线",
+      "type": "COMBINED",
+      "endpoint": "https://api.threatbook.cn/v3/domain/query",
+      "requiresApiKey": true,
+      "enabled": false,
+      "description": "微步在线威胁情报API，支持域名和IP检测",
+      "threatTypes": ["MALWARE", "PHISHING", "C2", "BOTNET", "RANSOMWARE"],
+      "quota": "免费版: 1000次/天",
+      "region": "中国",
+      "features": ["域名检测", "IP检测", "威胁标签", "置信度评分"]
+    },
+    {
+      "id": "360_security",
+      "name": "360安全检测",
+      "type": "COMBINED",
+      "endpoint": "https://openapi.chinaz.net/v1/1029/check_360",
+      "requiresApiKey": true,
+      "enabled": false,
+      "description": "360安全大脑URL检测API",
+      "threatTypes": ["MALWARE", "PHISHING", "FRAUD"],
+      "quota": "按量付费",
+      "region": "中国",
+      "features": ["URL检测", "域名拦截状态"]
+    },
+    {
+      "id": "google_safebrowsing",
+      "name": "Google Safe Browsing",
+      "type": "COMBINED",
+      "endpoint": "https://safebrowsing.googleapis.com/v4/threatMatches:find",
+      "requiresApiKey": true,
+      "enabled": false,
+      "description": "Google安全浏览API，实时检测恶意URL",
+      "threatTypes": ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE", "POTENTIALLY_HARMFUL_APPLICATION"],
+      "quota": "10000 requests/day",
+      "region": "全球",
+      "features": ["URL检测", "实时威胁情报"]
+    },
+    {
+      "id": "virustotal",
+      "name": "VirusTotal",
+      "type": "COMBINED",
+      "endpoint": "https://www.virustotal.com/api/v3/urls",
+      "requiresApiKey": true,
+      "enabled": false,
+      "description": "VirusTotal URL扫描API，聚合多个杀毒引擎",
+      "quota": "500 requests/day (free)",
+      "region": "全球",
+      "features": ["多引擎检测", "URL分析", "文件扫描"]
+    }
+  ],
+  "syncSettings": {
+    "autoSync": true,
+    "wifiOnly": true,
+    "minIntervalHours": 6,
+    "maxRetries": 3,
+    "retryDelayMinutes": 30,
+    "cleanupDays": 30
+  },
+  "threatCategories": {
+    "PHISHING": {
+      "name": "钓鱼网站",
+      "description": "伪装成合法网站窃取用户信息",
+      "defaultRiskLevel": 85,
+      "action": "BLOCK"
+    },
+    "MALWARE": {
+      "name": "恶意软件",
+      "description": "包含病毒、木马等恶意代码",
+      "defaultRiskLevel": 90,
+      "action": "BLOCK"
+    },
+    "FRAUD": {
+      "name": "诈骗网站",
+      "description": "电信诈骗、投资诈骗等",
+      "defaultRiskLevel": 85,
+      "action": "BLOCK"
+    },
+    "TRACKER": {
+      "name": "追踪器",
+      "description": "收集用户行为数据",
+      "defaultRiskLevel": 60,
+      "action": "BLOCK"
+    },
+    "AD": {
+      "name": "广告",
+      "description": "干扰用户体验的广告内容",
+      "defaultRiskLevel": 50,
+      "action": "BLOCK"
+    },
+    "SUSPICIOUS": {
+      "name": "可疑网站",
+      "description": "存在潜在风险的网站",
+      "defaultRiskLevel": 70,
+      "action": "WARN"
+    }
+  }
+}

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">清净浏览器</string>
+    <string name="app_name_en">ClearBrowser</string>
+    <string name="settings">设置</string>
+    <string name="user_rules">自定义规则</string>
+    
+    <string name="notification_channel_rules_update">规则更新</string>
+    <string name="notification_channel_rules_update_desc">广告拦截规则更新通知</string>
+    <string name="notification_channel_download">下载管理</string>
+    <string name="notification_channel_download_desc">文件下载进度通知</string>
+    
+    <string name="search_hint">搜索或输入网址</string>
+    <string name="security_status_safe">安全</string>
+    <string name="security_status_warning">警告</string>
+    <string name="security_status_danger">危险</string>
+    
+    <string name="ad_blocker">广告拦截</string>
+    <string name="tracker_blocker">追踪器拦截</string>
+    <string name="malicious_detector">恶意链接检测</string>
+    <string name="hidden_link_scanner">隐藏链接扫描</string>
+    
+    <string name="select_element_mode">选择元素模式</string>
+    <string name="select_element_hint">点击要屏蔽的广告元素</string>
+    <string name="cancel">取消</string>
+    <string name="save">保存</string>
+    <string name="add_rule">添加规则</string>
+    <string name="rule_preview">规则预览</string>
+    <string name="suggested_rules">建议规则</string>
+    <string name="custom_rule">自定义规则</string>
+    <string name="save_and_block">保存并屏蔽</string>
+    
+    <string name="blocked_popup">已拦截弹窗</string>
+    <string name="blocked_redirect">已拦截重定向</string>
+    <string name="blocked_ad">已拦截广告</string>
+    <string name="blocked_tracker">已拦截追踪器</string>
+    <string name="blocked_malicious">已拦截恶意链接</string>
+    
+    <string name="today_blocked">今日拦截</string>
+    <string name="ads_blocked">广告</string>
+    <string name="trackers_blocked">追踪器</string>
+    <string name="threats_blocked">威胁</string>
+    
+    <string name="privacy_strict">严格模式</string>
+    <string name="privacy_balanced">平衡模式</string>
+    <string name="privacy_basic">基础模式</string>
+    
+    <string name="rule_type_url">URL规则</string>
+    <string name="rule_type_css">CSS规则</string>
+    <string name="rule_type_script">脚本规则</string>
+    
+    <string name="category_ad">广告</string>
+    <string name="category_popup">弹窗</string>
+    <string name="category_redirect">重定向</string>
+    <string name="category_tracker">追踪器</string>
+    
+    <string name="enable">启用</string>
+    <string name="disable">禁用</string>
+    <string name="edit">编辑</string>
+    <string name="delete">删除</string>
+    <string name="export_rules">导出规则</string>
+    <string name="import_rules">导入规则</string>
+    
+    <string name="no_rules">暂无自定义规则</string>
+    <string name="rule_added">规则已添加</string>
+    <string name="rule_deleted">规则已删除</string>
+    <string name="rule_updated">规则已更新</string>
+    
+    <string name="error_invalid_url">无效的网址</string>
+    <string name="error_invalid_rule">无效的规则格式</string>
+    <string name="error_network">网络连接失败</string>
+    
+    <string name="warning_malicious_site">警告：此网站可能包含恶意内容</string>
+    <string name="warning_phishing_site">警告：此网站可能是钓鱼网站</string>
+    <string name="go_back">返回</string>
+    <string name="continue_anyway">继续访问</string>
+    <string name="share">分享</string>
+    <string name="bookmark">收藏</string>
+    <string name="home">主页</string>
+    <string name="tabs">标签页</string>
+    <string name="new_tab">新标签页</string>
+    <string name="close_tab">关闭标签页</string>
+    <string name="close_all_tabs">关闭所有标签页</string>
+    
+    <string name="sync_in_progress">正在同步...</string>
+    <string name="sync_completed">同步完成</string>
+    <string name="sync_failed">同步失败</string>
+    <string name="sync_never">从未同步</string>
+    <string name="last_sync">上次同步: %s</string>
+    <string name="records_updated">已更新 %d 条记录</string>
+    <string name="data_sources_title">风险数据源</string>
+    <string name="data_sources_summary">管理恶意域名、钓鱼网站等数据来源</string>
+    
+    <string-array name="sync_interval_entries">
+        <item>每6小时</item>
+        <item>每12小时</item>
+        <item>每天</item>
+        <item>每3天</item>
+        <item>每周</item>
+    </string-array>
+    
+    <string-array name="sync_interval_values">
+        <item>6</item>
+        <item>12</item>
+        <item>24</item>
+        <item>72</item>
+        <item>168</item>
+    </string-array>
+    
+    <!-- History -->
+    <string name="history_title">浏览历史</string>
+    <string name="search_history_hint">搜索历史记录</string>
+    <string name="history_empty">暂无浏览历史</string>
+    <string name="history_open_in_new_tab">在新标签页打开</string>
+    <string name="history_copy_url">复制链接</string>
+    
+    <!-- Whitelist -->
+    <string name="whitelist_title">网站白名单</string>
+    <string name="whitelist_summary">白名单中的网站将不进行广告拦截</string>
+    <string name="add_to_whitelist">添加到白名单</string>
+    <string name="remove_from_whitelist">从白名单移除</string>
+    <string name="enter_domain">请输入域名（如：example.com）</string>
+    <string name="enter_domain_hint">example.com</string>
+    <string name="confirm_remove_domain">确定要从白名单移除 %s 吗？</string>
+    <string name="add">添加</string>
+    <string name="remove">移除</string>
+    <string name="error_empty_domain">域名不能为空</string>
+    <string name="error_invalid_domain">无效的域名格式</string>
+    <string name="error_add_domain">添加域名失败</string>
+    <string name="error_remove_domain">移除域名失败</string>
+    <string name="domain_added">域名已添加到白名单</string>
+    <string name="domain_removed">域名已从白名单移除</string>
+    <string name="history_delete">删除记录</string>
+    <string name="clear_history">清除历史</string>
+    <string name="clear_history_title">清除浏览历史</string>
+    <string name="clear_history_message">确定要清除所有浏览历史吗？此操作不可撤销。</string>
+    <string name="history_cleared">浏览历史已清除</string>
+    <string name="url_copied">链接已复制</string>
+    <string name="search">搜索</string>
+    <string name="favicon">网站图标</string>
+    
+    <!-- Clear Data -->
+    <string name="clear_browsing_data">清除浏览数据</string>
+    <string name="select_data_to_clear">选择要清除的数据</string>
+    <string name="browsing_history">浏览历史</string>
+    <string name="cache">缓存</string>
+    <string name="cookies">Cookie</string>
+    <string name="form_data">表单数据</string>
+    <string name="webview_navigation_history">导航历史</string>
+    <string name="clear">清除</string>
+    <string name="clear_data_warning">清除 Cookie 可能会导致您退出某些网站</string>
+    <string name="data_cleared">数据已清除</string>
+    <string name="clear_data_summary">清除历史记录、缓存、Cookie 等</string>
+</resources>

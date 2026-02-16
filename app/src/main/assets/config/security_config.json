@@ -1,0 +1,123 @@
+{
+  "adBlocker": {
+    "globalAdPatterns": [
+      "doubleclick.net",
+      "googlesyndication.com",
+      "googleadservices.com",
+      "googleads.g.doubleclick.net",
+      "facebook.com/tr",
+      "facebook.net/en_US/fbevents.js"
+    ],
+    "adKeywords": [
+      "ad-", "ads-", "adv-", "advert-", "advertisement-",
+      "banner", "promo", "sponsor", "commercial",
+      "doubleclick", "googlesyndication", "adserver"
+    ],
+    "whitelistKeywords": [
+      "content", "article", "main", "post", "entry", "text", "body",
+      "chapter", "novel", "story", "read", "page-content"
+    ]
+  },
+  "trackingBlocker": {
+    "analyticsDomains": [
+      "google-analytics.com",
+      "googletagmanager.com",
+      "analytics.google.com",
+      "adobe.com",
+      "omtrdc.net",
+      "newrelic.com",
+      "mixpanel.com",
+      "hotjar.com",
+      "fullstory.com",
+      "heap.io",
+      "amplitude.com",
+      "segment.com",
+      "optimizely.com",
+      "crazyegg.com",
+      "mouseflow.com"
+    ],
+    "socialTrackers": [
+      "facebook.com",
+      "facebook.net",
+      "fbcdn.net",
+      "twitter.com",
+      "twimg.com",
+      "linkedin.com",
+      "licdn.com",
+      "pinterest.com",
+      "pinimg.com",
+      "tiktok.com",
+      "tiktokcdn.com"
+    ],
+    "advertisingDomains": [
+      "doubleclick.net",
+      "googlesyndication.com",
+      "googleadservices.com",
+      "facebook.com/tr",
+      "fb.com/tr",
+      "amazon-adsystem.com",
+      "ads.yahoo.com",
+      "ads.twitter.com",
+      "ads.linkedin.com",
+      "outbrain.com",
+      "taboola.com",
+      "criteo.com",
+      "adnxs.com",
+      "pubmatic.com",
+      "openx.net",
+      "rubiconproject.com",
+      "advertising.com"
+    ]
+  },
+  "maliciousDetector": {
+    "suspiciousPatterns": [
+      "casino", "gambl", "betting", "poker", "slot",
+      "porn", "xxx", "adult", "sex", "nude",
+      "viagra", "cialis", "pharmacy", "meds",
+      "loan", "credit", "debt", "mortgage",
+      "hack", "crack", "keygen", "warez", "torrent"
+    ],
+    "suspiciousPorts": [2087, 2082, 2083, 2086, 2081, 2088, 8888]
+  },
+  "pageLoad": {
+    "defaultTimeout": 30000,
+    "internationalTimeout": 60000,
+    "maxRetryCount": 3,
+    "retryDelay": 1000
+  },
+  "domainSpecific": {
+    "weibo.com": {
+      "adPatterns": ["ads.weibo.com"],
+      "whitelistPatterns": ["t.cn"]
+    },
+    "zhihu.com": {
+      "adPatterns": ["zhida.zhihu.com", "sugar.zhihu.com"]
+    },
+    "bilibili.com": {
+      "adPatterns": ["cm.bilibili.com"],
+      "trackerPatterns": ["data.bilibili.com"]
+    },
+    "taobao.com": {
+      "adPatterns": ["atanx.alicdn.com"],
+      "whitelistPatterns": ["g.alicdn.com"]
+    },
+    "jd.com": {
+      "adPatterns": ["c-nfa.jd.com"],
+      "trackerPatterns": ["gia.jd.com"]
+    },
+    "qq.com": {
+      "whitelistPatterns": ["qzs.qq.com"],
+      "adPatterns": ["c.l.qq.com"]
+    },
+    "douyin.com": {
+      "trackerPatterns": ["log.douyin.com"],
+      "adPatterns": ["ecom.douyin.com"]
+    },
+    "github.com": {
+      "whitelistPatterns": ["githubassets.com", "githubusercontent.com"]
+    },
+    "csdn.net": {
+      "whitelistPatterns": ["csdnimg.cn"]
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "scripts": {
+    "core_protection": {
+      "description": "Core behavior protection script",
+      "functions": ["isSemanticClassName", "isRandomClassName", "calculateAdScore", "isAdElement"]
+    },
+    "ad_detection": {
+      "description": "Ad element detection script",
+      "functions": ["trackElementCreation", "calculateUrlRisk", "checkRapidNavigation", "logNavigation"]
+    },
+    "clickjack_removal": {
+      "description": "Clickjacking element removal script",
+      "functions": ["isClickjackingElement", "removeAdElement", "scanAndRemoveAdElements"]
+    },
+    "mutation_monitor": {
+      "description": "DOM mutation monitoring script",
+      "functions": ["monitorBatchCreation", "checkBatchPattern"]
+    },
+    "navigation_intercept": {
+      "description": "Navigation interception script",
+      "functions": ["interceptPushState", "interceptReplaceState", "interceptLocation", "interceptWindowOpen"]
+    },
+    "event_intercept": {
+      "description": "Event listener interception script",
+      "functions": ["interceptAddEventListener", "interceptDocumentWrite", "interceptCreateElement"]
+    },
+    "network_intercept": {
+      "description": "Network request interception script",
+      "functions": ["isAdScript", "interceptFetch", "interceptXHR", "interceptEval", "interceptFunction"]
+    },
+    "dom_intercept": {
+      "description": "DOM manipulation interception script",
+      "functions": ["shouldBlockElement", "interceptAppendChild", "interceptInsertBefore", "interceptReplaceChild", "interceptInnerHTML"]
+    }
+  },
+  "config": {
+    "MIN_OPACITY_THRESHOLD": 0.3,
+    "MIN_ZINDEX_FOR_OVERLAY": 1000,
+    "MAX_ZINDEX_FOR_LEGITIMATE": 2147483647,
+    "MAX_BATCH_COUNT": 5,
+    "RAPID_NAV_THRESHOLD": 500,
+    "MIN_OPACITY_FOR_LEGITIMATE": 0.7,
+    "AD_SCORE_THRESHOLD": 60
+  },
+  "semanticWords": [
+    "header", "footer", "nav", "main", "content", "sidebar", "widget", "button",
+    "title", "subtitle", "headline", "article", "section", "container", "wrapper",
+    "image", "img", "video", "audio", "player", "control", "panel", "modal",
+    "dialog", "popup", "overlay", "mask", "backdrop", "close", "open", "toggle",
+    "menu", "dropdown", "submenu", "navbar", "toolbar", "tab", "tabs", "list",
+    "item", "card", "grid", "row", "column", "col", "cell", "table", "form",
+    "input", "select", "checkbox", "radio", "textarea", "label", "search",
+    "logo", "brand", "icon", "avatar", "profile", "user", "admin", "guest",
+    "login", "logout", "register", "signup", "signin", "account", "settings",
+    "config", "option", "preference", "theme", "style", "layout", "page",
+    "home", "about", "contact", "help", "faq", "support", "feedback", "error",
+    "warning", "success", "info", "notice", "alert", "message", "notification",
+    "loading", "spinner", "progress", "status", "badge", "tag", "label",
+    "category", "filter", "sort", "order", "pagination", "pager", "breadcrumb",
+    "sidebar", "aside", "left", "right", "center", "middle", "top", "bottom",
+    "primary", "secondary", "tertiary", "active", "inactive", "disabled", "enabled"
+  ],
+  "standardTags": [
+    "html", "head", "body", "div", "span", "p", "a", "img", "ul", "ol", "li",
+    "table", "tr", "td", "th", "thead", "tbody", "form", "input", "button", "select",
+    "textarea", "label", "h1", "h2", "h3", "h4", "h5", "h6", "strong", "em", "br", "hr",
+    "iframe", "video", "audio", "canvas", "svg", "path", "g", "rect", "circle", "text",
+    "header", "footer", "nav", "main", "section", "article", "aside", "figure", "figcaption",
+    "details", "summary", "dialog", "menu", "menuitem", "picture", "source", "track",
+    "noscript", "template", "slot", "object", "embed", "param", "map", "area", "base",
+    "link", "meta", "title", "style", "script", "pre", "code", "blockquote", "cite"
+  ],
+  "adScriptPatterns": [
+    "[a-z0-9]{8,12}\\.js",
+    "/[a-z0-9]{6,12}/[a-z0-9]{6,12}\\.js",
+    "/ad[s]?[\\/._]",
+    "/banner[\\/._]",
+    "/popup[\\/._]",
+    "/promo[\\/._]",
+    "/tracking[\\/._]",
+    "/analytics[\\/._]",
+    "/beacon[\\/._]",
+    "/pixel[\\/._]",
+    "doubleclick",
+    "googlesyndication",
+    "googleadservices",
+    "facebook\\.com/tr",
+    "connect\\.facebook\\.net/.*/fbevents",
+    "scorecardresearch",
+    "quantserve",
+    "outbrain",
+    "taboola",
+    "criteo",
+    "adnxs",
+    "rubiconproject",
+    "pubmatic",
+    "openx"
+  ]
+}

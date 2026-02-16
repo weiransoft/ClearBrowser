@@ -1,0 +1,138 @@
+<mxGraphModel>
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    
+    <mxCell id="title" value="用户界面与交互设计" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+      <mxGeometry x="250" y="10" width="300" height="30" as="geometry"/>
+    </mxCell>
+    
+    <!-- 主浏览器界面 -->
+    <mxCell id="main-ui" value="主浏览器界面 BrowserActivity" style="swimlane;horizontal=1;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="40" y="50" width="350" height="280" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="toolbar" value="工具栏 Toolbar" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" vertex="1" parent="main-ui">
+      <mxGeometry x="20" y="40" width="310" height="40" as="geometry"/>
+    </mxCell>
+    <mxCell id="url-bar" value="地址栏 URL Bar + 安全状态指示器" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="main-ui">
+      <mxGeometry x="20" y="90" width="310" height="35" as="geometry"/>
+    </mxCell>
+    <mxCell id="content-view" value="网页内容区域 WebView Content" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" vertex="1" parent="main-ui">
+      <mxGeometry x="20" y="135" width="310" height="80" as="geometry"/>
+    </mxCell>
+    <mxCell id="bottom-nav" value="底部导航 Bottom Navigation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" vertex="1" parent="main-ui">
+      <mxGeometry x="20" y="225" width="310" height="40" as="geometry"/>
+    </mxCell>
+    
+    <!-- 安全状态指示器 -->
+    <mxCell id="security-indicator" value="安全状态指示器" style="swimlane;horizontal=1;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="410" y="50" width="350" height="180" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="safe-icon" value="🔒 安全&#xa;HTTPS + 无威胁" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;fontStyle=1;" vertex="1" parent="security-indicator">
+      <mxGeometry x="20" y="40" width="100" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="warning-icon" value="⚠️ 警告&#xa;存在风险项" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontStyle=1;" vertex="1" parent="security-indicator">
+      <mxGeometry x="130" y="40" width="100" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="danger-icon" value="🚫 危险&#xa;恶意网站" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontStyle=1;" vertex="1" parent="security-indicator">
+      <mxGeometry x="240" y="40" width="90" height="50" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="indicator-details" value="点击图标显示详细信息:&#xa;• 已拦截广告数量&#xa;• 已拦截追踪器数量&#xa;• 安全检测结果" style="text;html=1;strokeColor=#666666;fillColor=#f5f5f5;align=left;verticalAlign=top;whiteSpace=wrap;rounded=1;fontSize=9;" vertex="1" parent="security-indicator">
+      <mxGeometry x="20" y="100" width="310" height="70" as="geometry"/>
+    </mxCell>
+    
+    <!-- 设置界面 -->
+    <mxCell id="settings-ui" value="设置界面 SettingsActivity" style="swimlane;horizontal=1;startSize=30;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="410" y="250" width="350" height="200" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="ad-settings" value="广告拦截设置&#xa;• 开关控制&#xa;• 过滤级别&#xa;• 自定义规则" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;align=left;" vertex="1" parent="settings-ui">
+      <mxGeometry x="20" y="40" width="100" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="privacy-settings" value="隐私设置&#xa;• 追踪器拦截&#xa;• Cookie策略&#xa;• 数据清理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;align=left;" vertex="1" parent="settings-ui">
+      <mxGeometry x="130" y="40" width="100" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="security-settings" value="安全设置&#xa;• HTTPS强制&#xa;• 恶意网站检测&#xa;• 下载扫描" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;align=left;" vertex="1" parent="settings-ui">
+      <mxGeometry x="240" y="40" width="90" height="70" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="general-settings" value="通用设置&#xa;• 搜索引擎&#xa;• 首页设置" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;" vertex="1" parent="settings-ui">
+      <mxGeometry x="20" y="120" width="100" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="display-settings" value="显示设置&#xa;• 主题&#xa;• 字体大小" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;" vertex="1" parent="settings-ui">
+      <mxGeometry x="130" y="120" width="100" height="60" as="geometry"/>
+    </mxCell>
+    <mxCell id="advanced-settings" value="高级设置&#xa;• 规则更新&#xa;• 白名单" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=left;" vertex="1" parent="settings-ui">
+      <mxGeometry x="240" y="120" width="90" height="60" as="geometry"/>
+    </mxCell>
+    
+    <!-- 安全报告界面 -->
+    <mxCell id="report-ui" value="安全报告界面 SafetyReportActivity" style="swimlane;horizontal=1;startSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="40" y="350" width="350" height="200" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="blocked-stats" value="拦截统计&#xa;BlockedStats&#xa;• 今日拦截广告数&#xa;• 今日拦截追踪器数&#xa;• 累计拦截数量" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;align=left;" vertex="1" parent="report-ui">
+      <mxGeometry x="20" y="40" width="150" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="threat-log" value="威胁日志&#xa;ThreatLog&#xa;• 恶意链接记录&#xa;• 拦截详情&#xa;• 时间戳" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;align=left;" vertex="1" parent="report-ui">
+      <mxGeometry x="180" y="40" width="150" height="70" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="site-report" value="当前网站报告 SiteReport&#xa;• 该网站安全评分&#xa;• 发现的威胁项&#xa;• 已拦截的内容" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;align=left;" vertex="1" parent="report-ui">
+      <mxGeometry x="20" y="120" width="150" height="70" as="geometry"/>
+    </mxCell>
+    <mxCell id="protection-status" value="保护状态 ProtectionStatus&#xa;• 实时保护开关&#xa;• 各模块状态&#xa;• 规则更新状态" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;align=left;" vertex="1" parent="report-ui">
+      <mxGeometry x="180" y="120" width="150" height="70" as="geometry"/>
+    </mxCell>
+    
+    <!-- 用户交互流程 -->
+    <mxCell id="interaction-flow" value="用户交互流程" style="swimlane;horizontal=1;startSize=30;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="40" y="570" width="720" height="130" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="flow1" value="用户输入URL&#xa;或点击链接" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;fontStyle=1;" vertex="1" parent="interaction-flow">
+      <mxGeometry x="20" y="40" width="80" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="flow2" value="URL安全检测&#xa;显示状态图标" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;fontStyle=1;" vertex="1" parent="interaction-flow">
+      <mxGeometry x="115" y="40" width="80" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="flow3" value="加载网页&#xa;拦截广告/追踪" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;fontStyle=1;" vertex="1" parent="interaction-flow">
+      <mxGeometry x="210" y="40" width="80" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="flow4" value="扫描隐藏链接&#xa;移除恶意元素" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=9;fontStyle=1;" vertex="1" parent="interaction-flow">
+      <mxGeometry x="305" y="40" width="80" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="flow5" value="渲染干净页面&#xa;更新拦截统计" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;fontStyle=1;" vertex="1" parent="interaction-flow">
+      <mxGeometry x="400" y="40" width="80" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="flow6" value="用户点击安全图标&#xa;查看详细报告" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;fontStyle=1;" vertex="1" parent="interaction-flow">
+      <mxGeometry x="495" y="40" width="80" height="45" as="geometry"/>
+    </mxCell>
+    <mxCell id="flow7" value="用户自定义设置&#xa;调整保护级别" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9;fontStyle=1;" vertex="1" parent="interaction-flow">
+      <mxGeometry x="590" y="40" width="100" height="45" as="geometry"/>
+    </mxCell>
+    
+    <mxCell id="arrow1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#666666;strokeWidth=1;" edge="1" parent="interaction-flow" source="flow1" target="flow2">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="arrow2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#666666;strokeWidth=1;" edge="1" parent="interaction-flow" source="flow2" target="flow3">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="arrow3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#666666;strokeWidth=1;" edge="1" parent="interaction-flow" source="flow3" target="flow4">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="arrow4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#666666;strokeWidth=1;" edge="1" parent="interaction-flow" source="flow4" target="flow5">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="arrow5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#666666;strokeWidth=1;" edge="1" parent="interaction-flow" source="flow5" target="flow6">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="arrow6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#666666;strokeWidth=1;" edge="1" parent="interaction-flow" source="flow6" target="flow7">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    
+  </root>
+</mxGraphModel>
